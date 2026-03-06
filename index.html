@@ -1,0 +1,881 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cacajao (calvus) - Meme Coin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+          margin: 0;
+          padding: 0;
+          font-family: 'Inter', Arial, Helvetica, sans-serif;
+          -webkit-font-smoothing:antialiased;
+          -moz-osx-font-smoothing:grayscale;
+          background: linear-gradient(to bottom, #55d292, #ffffff); /* Verde Pump.fun (#55d292) → branco */
+          color: #000;
+          min-height: 100vh;
+      }
+      .container {
+          max-width: 1000px;
+          margin: 0 auto;
+          padding: 20px;
+      }
+      header {
+          text-align: center;
+          padding: 40px 0 20px;
+      }
+      h1 {
+          font-family: 'Poppins', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+          font-weight: 900;
+          font-size: 4rem;
+          margin: 0;
+          line-height: 1.02;
+          letter-spacing: -0.02em;
+          background: linear-gradient(90deg, #064b27, #55d292);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          text-shadow: 0 6px 18px rgba(5,48,20,0.18);
+      }
+      h2, h3 {
+          font-family: 'Poppins', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+          font-weight: 700;
+          color: #064b27;
+          letter-spacing: -0.01em;
+      }
+
+      /* gold accent for specific words like 'calvus' */
+      .gold {
+          background: linear-gradient(90deg, #b8860b 0%, #ffd700 50%, #fff1a8 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          color: transparent;
+          font-weight: 900;
+          text-shadow: 0 6px 18px rgba(181, 131, 0, 0.15);
+      }
+      .subtitle {
+          font-size: 1.4rem;
+          margin-top: 10px;
+          color: #333;
+      }
+      .panel {
+          /* wallpaper removed: solid overlay background for readability */
+          background-color: rgba(0,0,0,0.35);
+          border-radius: 16px;
+          padding: 30px;
+          margin: 30px 0;
+          box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+          color: #fff;
+          position: relative;
+          overflow: hidden;
+      }
+
+      /* animated flashing border (green <-> white) */
+      .panel::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          box-shadow: inset 0 0 0 4px #55d292;
+          animation: borderFlash 1.2s linear infinite;
+          mix-blend-mode: screen;
+      }
+
+      @keyframes borderFlash {
+          0% { box-shadow: inset 0 0 0 4px #55d292; }
+          50% { box-shadow: inset 0 0 0 4px #ffffff; }
+          100% { box-shadow: inset 0 0 0 4px #55d292; }
+      }
+      .dapps {
+          display: flex;
+          justify-content: center;
+          gap: 30px;
+          flex-wrap: wrap;
+          margin-bottom: 40px;
+      }
+      .dapp-btn {
+          background-color: #55d292;
+          color: white;
+          border: none;
+          padding: 18px 40px;
+          font-size: 1.3rem;
+          border-radius: 50px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+          text-decoration: none;
+          display: inline-block;
+      }
+      .dapp-btn:hover {
+          background-color: #44c27a;
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      }
+      .tv-section {
+          background-color: #000;
+          border: 8px solid #55d292;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+          position: relative;
+      }
+      .tv-header {
+          background-color: #111;
+          color: #55d292;
+          padding: 12px;
+          font-size: 1.4rem;
+          font-weight: bold;
+          text-align: center;
+          border-bottom: 4px solid #55d292;
+      }
+      .tv-screen {
+          padding: 30px;
+          min-height: 200px;
+          color: #eee;
+          font-size: 1.2rem;
+          line-height: 1.6;
+      }
+      /* Pump Fun styled TV panel */
+      .tv-screen {
+          padding: 20px;
+          min-height: 240px;
+          color: #e6ffef;
+          font-size: 1rem;
+          line-height: 1.4;
+          display: flex;
+          gap: 20px;
+          align-items: center;
+          justify-content: space-between;
+          background: linear-gradient(135deg, rgba(6,40,20,0.9), rgba(2,95,57,0.9));
+          border-radius: 10px;
+          border: 2px solid rgba(255,255,255,0.06);
+          box-shadow: 0 8px 30px rgba(0,0,0,0.6) inset;
+      }
+      .tv-screen .pump-left {
+          flex: 1 1 60%;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+      }
+      .tv-screen .pump-right {
+          flex: 0 0 34%;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          align-items: flex-end;
+      }
+      .pump-title { font-weight: 800; font-size: 1.05rem; color: #bfffd7; margin: 0; }
+      .pump-price { font-size: 2.2rem; font-weight: 900; color: #7cff9b; margin: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+      .pump-change { font-weight: 700; color: #9effc6; }
+      .pump-title, .pump-price, .pump-change { font-family: 'Poppins', Inter, sans-serif; }
+      .pump-meta { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+      .pump-chart {
+          width: 100%;
+          height: 120px;
+          background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+          border-radius: 8px;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+      /* responsive heading sizes */
+      @media (max-width: 800px) {
+          h1 { font-size: 3rem; }
+          .pump-price { font-size: 1.6rem; }
+          .post-container { max-width: 92%; }
+      }
+      @media (max-width: 480px) {
+          h1 { font-size: 2.2rem; }
+          .dapp-btn { padding: 12px 20px; font-size: 1rem; }
+          .carousel-container { height: 360px; }
+      }
+      .pump-chart svg { width: 95%; height: 100%; }
+      .pump-cta { background: linear-gradient(90deg,#55d292,#3ad07b); color:#053016; padding:10px 18px; border-radius:999px; font-weight:800; text-decoration:none; box-shadow:0 6px 18px rgba(58,208,123,0.18); }
+      .pump-cta.white { background: rgba(255,255,255,0.95); color:#053016; }
+      /* styles for mobile post panel inside .panel */
+      .post-container {
+          position: relative;
+          width: 90%;
+          max-width: 760px; /* aumentado para exibir melhor o vídeo */
+          aspect-ratio: 9/16;
+          overflow: hidden;
+          border-radius: 24px;
+          box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+          margin: 40px auto 0;
+          background: #000;
+      }
+      .post-container .background-monkey {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          z-index: 1;
+      }
+      .post-container .overlay-panel {
+          position: absolute;
+          inset: 0;
+          background: rgba(10, 50, 30, 0.65);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          z-index: 2;
+      }
+      .post-container .logo-top {
+          position: absolute;
+          top: 5%;
+          left: 5%;
+          width: 160px;
+          height: 160px;
+          background: radial-gradient(circle, #1e3a8a, #0f172a);
+          border: 4px solid #fbbf24;
+          border-radius: 50%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: bold;
+          text-align: center;
+          z-index: 10;
+          box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      }
+      .post-container .logo-top span:first-child {
+          font-size: 1.1rem;
+          margin-bottom: 4px;
+      }
+      .post-container .logo-top span:last-child {
+          font-size: 1.4rem;
+          color: #fbbf24;
+      }
+      .post-container .number-big {
+          position: absolute;
+          bottom: 3%;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 5rem;
+          font-weight: bold;
+          color: rgba(255,255,255,0.25);
+          z-index: 5;
+          pointer-events: none;
+      }
+      /* carousel album styles */
+      .carousel-section {
+          margin: 40px 0;
+          padding: 30px;
+          background-color: rgba(255, 255, 255, 0.92);
+          border: 4px solid #55d292;
+          border-radius: 16px;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      }
+      .carousel-section h3 {
+          color: #006400;
+          margin-top: 0;
+          text-align: center;
+      }
+      .carousel-wrapper {
+          position: relative;
+          width: 100%;
+          max-width: 500px;
+          margin: 0 auto;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      }
+      .carousel-container {
+          position: relative;
+          width: 100%;
+          height: 550px;
+          background: #000;
+      }
+      .slide {
+          display: none;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          top: 0;
+          left: 0;
+      }
+      .slide img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+      }
+      .slide.active {
+          display: block;
+          animation: fadeIn 0.5s ease-in;
+      }
+      @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+      }
+      .carousel-controls {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          margin-top: 15px;
+          padding: 0 10px;
+      }
+      .carousel-btn {
+          background-color: #55d292;
+          color: white;
+          border: none;
+          padding: 12px 20px;
+          font-size: 1rem;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-weight: bold;
+      }
+      .carousel-btn:hover {
+          background-color: #44c27a;
+          transform: scale(1.05);
+      }
+      .carousel-btn:disabled {
+          background-color: #ccc;
+          cursor: not-allowed;
+          transform: scale(1);
+      }
+      .carousel-counter {
+          text-align: center;
+          color: #006400;
+          font-weight: bold;
+          font-size: 0.9rem;
+          flex: 1;
+      }
+      .carousel-dots {
+          display: flex;
+          justify-content: center;
+          gap: 8px;
+          margin-top: 12px;
+      }
+      .dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background-color: #ddd;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+      }
+      .dot.active {
+          background-color: #55d292;
+      }
+      footer {
+          text-align: center;
+          padding: 40px 0;
+          color: #444;
+          font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Cacajao (<span class="gold">calvus</span>)</h1>
+      </header>
+
+      <div class="panel">
+        <h2 style="color: #006400; margin-bottom: 30px">
+          APRESENTAÇÃO DE CALVUS
+        </h2>
+
+        <div class="dapps">
+          <a
+            href="https://pump.fun/solana/CaLVw9HDed9eCZCyAieXv9MSdi49nAA1gMLVbZvQSKPq"
+            target="_blank"
+            class="dapp-btn"
+            style="
+              background: linear-gradient(90deg, #ffd700, #b8860b);
+              color: #053016;
+              font-weight: 900;
+            "
+          >
+            Comprar na Pump Fun
+          </a>
+          <a
+            href="https://raydium.io/swap/?inputMint=sol&outputMint=CaLVw9HDed9eCZCyAieXv9MSdi49nAA1gMLVbZvQSKPq"
+            target="_blank"
+            class="dapp-btn"
+          >
+            Comprar no Raydium
+          </a>
+          <a
+            href="https://dexscreener.com/solana/CaLVw9HDed9eCZCyAieXv9MSdi49nAA1gMLVbZvQSKPq"
+            target="_blank"
+            class="dapp-btn"
+          >
+            Ver no DexScreener
+          </a>
+        </div>
+        <p
+          style="
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: #006400;
+          "
+        >
+          Endereço oficial de desenvolvimento:
+          <code>CaLVw9HDed9eCZCyAieXv9MSdi49nAA1gMLVbZvQSKPq</code>
+        </p>
+
+        <h2 style="margin-bottom: 30px">
+          <span class="gold">APRESENTAÇÃO DE CALVUS</span>
+        </h2>
+
+        <!-- mobile-post style panel inserted -->
+        <div class="post-container">
+          <div class="overlay-panel">
+            <video
+              style="width: 100%; height: 100%; object-fit: cover; opacity: 0.5"
+              autoplay
+              muted
+              loop
+            >
+              <source
+                src="WhatsApp Video 2026-03-05 at 17.50.38.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+          <div class="number-big">1847</div>
+        </div>
+
+        <div style="margin-top: 50px">
+          <h3 style="color: #006400; margin-bottom: 15px"></h3>
+
+          <div class="tv-section">
+            <div class="tv-header">CACAJAO NEWS - DESTAQUE DA SEMANA</div>
+            <div class="tv-screen">
+              <div class="pump-left">
+                <div>
+                  <p class="pump-title">Pump Fun • Cacajao (calvus)</p>
+                  <p class="pump-meta">
+                    Últimas novidades e métricas em tempo real
+                  </p>
+                </div>
+
+                <div class="pump-chart" aria-hidden="true">
+                  <!-- simple sparkline placeholder SVG -->
+                  <svg
+                    viewBox="0 0 200 60"
+                    preserveAspectRatio="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                        <stop
+                          offset="0%"
+                          stop-color="#7cff9b"
+                          stop-opacity="0.45"
+                        />
+                        <stop
+                          offset="100%"
+                          stop-color="#0b3f2d"
+                          stop-opacity="0"
+                        />
+                      </linearGradient>
+                    </defs>
+                    <polyline
+                      points="0,50 20,40 40,30 60,28 80,22 100,18 120,22 140,14 160,10 180,12 200,8"
+                      fill="url(#g1)"
+                      stroke="#7cff9b"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+
+                <div style="margin-top: 6px">
+                  <small class="pump-meta"
+                    >Volume 24h: <strong>1.2M</strong> • Holders:
+                    <strong>2,347</strong></small
+                  >
+                </div>
+              </div>
+
+              <div class="pump-right">
+                <div style="text-align: right">
+                  <p class="pump-price">$0.0001847</p>
+                  <p class="pump-change">+12.4% (24h)</p>
+                </div>
+
+                <div
+                  style="
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    align-items: flex-end;
+                  "
+                >
+                  <a
+                    class="pump-cta"
+                    href="https://raydium.io/swap/?inputMint=sol&outputMint=CaLVw9HDed9eCZCyAieXv9MSdi49nAA1gMLVbZvQSKPq"
+                    target="_blank"
+                    >Comprar</a
+                  >
+                  <a
+                    class="pump-cta white"
+                    href="https://dexscreener.com/solana/CaLVw9HDed9eCZCyAieXv9MSdi49nAA1gMLVbZvQSKPq"
+                    target="_blank"
+                    >Ver no DexScreener</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Album Section -->
+        <div class="carousel-section">
+          <h3>A POIO DA COMUNIDADE • Fundo Calvus</h3>
+          <div style="text-align: center; margin-bottom: 18px">
+            <span
+              style="
+                font-size: 1.1rem;
+                font-weight: 700;
+                color: #b8860b;
+                background: linear-gradient(90deg, #ffd700, #fff1a8);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+              "
+              >CA Fundo: CaLVw9HDed9eCZCyAieXv9MSdi49nAA1gMLVbZvQSKPq</span
+            >
+          </div>
+          <div class="carousel-wrapper">
+            <div style="text-align: center; margin-bottom: 18px">
+              <span
+                style="
+                  font-size: 1rem;
+                  font-weight: 600;
+                  color: #006400;
+                  background: linear-gradient(90deg, #bfffd7, #fff);
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                "
+                >Apoio da comunidade é essencial para o sucesso do Fundo
+                Calvus!</span
+              >
+            </div>
+            <div class="carousel-container" id="carouselContainer">
+              <div class="slide active">
+                <img
+                  src="WhatsApp Image 2026-03-05 at 17.50.28.jpeg"
+                  alt="Slide 1"
+                  loading="lazy"
+                />
+              </div>
+              <div class="slide">
+                <img
+                  src="WhatsApp Image 2026-03-05 at 20.21.19.jpeg"
+                  alt="Slide 2"
+                  loading="lazy"
+                />
+              </div>
+              <div class="slide">
+                <img
+                  src="WhatsApp Image 2026-03-05 at 20.28.40.jpeg"
+                  alt="Slide 3"
+                  loading="lazy"
+                />
+              </div>
+              <div class="slide">
+                <img
+                  src="WhatsApp Image 2026-03-05 at 17.50.39 (2).jpeg"
+                  alt="Slide 4"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" onclick="prevSlide()">
+              ← Anterior
+            </button>
+            <div class="carousel-counter">
+              <span id="currentSlide">1</span> / <span id="totalSlides">4</span>
+            </div>
+            <button class="carousel-btn" onclick="nextSlide()">
+              Próximo →
+            </button>
+          </div>
+          <div
+            class="carousel-dots"
+            id="dotsContainer"
+            style="display: flex; align-items: center; gap: 18px"
+          >
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+            <span class="dot" onclick="goToSlide(3)"></span>
+            <a
+              href="https://x.com/i/communities/2029567912369934529"
+              target="_blank"
+              style="display: flex; align-items: center; gap: 4px"
+            >
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="16" cy="16" r="16" fill="#000" />
+                <path
+                  d="M22.5 10.5c-.7.4-1.5.7-2.3.8a3.9 3.9 0 0 0-6.6 3.5c-3.2-.2-6-1.7-7.9-4.1-.3.6-.5 1.3-.5 2a3.9 3.9 0 0 0 1.7 3.2c-.6 0-1.2-.2-1.7-.5v.1c0 2.1 1.5 3.8 3.5 4.2-.4.1-.8.2-1.2.2-.3 0-.6 0-.8-.1.6 1.8 2.3 3.1 4.3 3.1A7.9 7.9 0 0 1 7 23.1c-.5 0-1 0-1.5-.1A11.2 11.2 0 0 0 12 25c7.2 0 11.2-6 11.2-11.2v-.5c.8-.6 1.5-1.3 2-2.1z"
+                  fill="#fff"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://x.com/0xCVYH?s=20"
+              target="_blank"
+              style="display: flex; align-items: center; gap: 4px"
+            >
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="16" cy="16" r="16" fill="#000" />
+                <path
+                  d="M22.5 10.5c-.7.4-1.5.7-2.3.8a3.9 3.9 0 0 0-6.6 3.5c-3.2-.2-6-1.7-7.9-4.1-.3.6-.5 1.3-.5 2a3.9 3.9 0 0 0 1.7 3.2c-.6 0-1.2-.2-1.7-.5v.1c0 2.1 1.5 3.8 3.5 4.2-.4.1-.8.2-1.2.2-.3 0-.6 0-.8-.1.6 1.8 2.3 3.1 4.3 3.1A7.9 7.9 0 0 1 7 23.1c-.5 0-1 0-1.5-.1A11.2 11.2 0 0 0 12 25c7.2 0 11.2-6 11.2-11.2v-.5c.8-.6 1.5-1.3 2-2.1z"
+                  fill="#fff"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://t.me/CacajaoCalvus"
+              target="_blank"
+              style="display: flex; align-items: center; gap: 4px"
+            >
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="16" cy="16" r="16" fill="#229ED9" />
+                <path
+                  d="M23.7 10.7l-2.7 12.7c-.2.8-.7 1-1.4.6l-3.8-2.8-1.8 1.7c-.2.2-.4.3-.7.3l.2-2.4 8.7-7.9c.4-.3-.1-.5-.6-.2l-10.7 6.7-2.3-.7c-.5-.2-.5-.5.1-.7l14.2-5.5c.6-.2 1.1.1.9.7z"
+                  fill="#fff"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel NFT Neon -->
+      <div class="nft-panel" style="margin: 48px 0 0 0">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 32px;
+            color: #55d292;
+            font-family: &quot;Poppins&quot;, sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+          "
+        >
+          Coleção NFT Calvus
+        </h2>
+        <div
+          class="nft-cards"
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+          "
+        >
+          <div class="nft-card">
+            <div
+              class="nft-img"
+              style="
+                background-image: url(&quot;WhatsApp Image 2026-03-05 at 17.50.39.jpeg&quot;);
+              "
+            ></div>
+            <div class="nft-title">Calvus Genesis</div>
+          </div>
+          <div class="nft-card">
+            <div
+              class="nft-img"
+              style="
+                background-image: url(&quot;WhatsApp Image 2026-03-05 at 17.50.39 (3).jpeg&quot;);
+              "
+            ></div>
+            <div class="nft-title">Calvus Albino</div>
+          </div>
+          <div class="nft-card">
+            <div
+              class="nft-img"
+              style="
+                background-image: url(&quot;WhatsApp Image 2026-03-05 at 17.50.28.jpeg&quot;);
+              "
+            ></div>
+            <div class="nft-title">Calvus Meme</div>
+          </div>
+        </div>
+        <div
+          class="amazonia-map"
+          style="margin: 40px auto 0 auto; max-width: 700px"
+        >
+          <h3
+            style="
+              text-align: center;
+              color: #55d292;
+              font-family: &quot;Poppins&quot;, sans-serif;
+              font-weight: 800;
+              margin-bottom: 18px;
+            "
+          >
+            Mapa da Amazônia em tempo real
+          </h3>
+          <div
+            style="
+              border-radius: 18px;
+              box-shadow:
+                0 0 32px #55d292cc,
+                0 0 0 6px #55d292;
+              overflow: hidden;
+            "
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15926837.393835217!2d-73.987!3d-3.4653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x926c1a7e6b6e6b6b%3A0x7e6b6e6b6e6b6e6b!2sAmazonas!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr"
+              width="100%"
+              height="380"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        .nft-panel {
+          width: 100%;
+          background: linear-gradient(90deg, #e6ffef 0%, #55d292 100%);
+          border-radius: 24px;
+          box-shadow: 0 0 32px 0 #55d29244;
+          padding: 32px 0 40px 0;
+        }
+        .nft-cards {
+          display: flex;
+          justify-content: center;
+          gap: 32px;
+          flex-wrap: wrap;
+        }
+        .nft-card {
+          width: 220px;
+          background: #111;
+          border-radius: 18px;
+          box-shadow:
+            0 0 24px 0 #55d29299,
+            0 0 0 6px #55d292;
+          padding: 18px 12px 16px 12px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+          transition: box-shadow 0.3s;
+        }
+        .nft-card:hover {
+          box-shadow:
+            0 0 48px 0 #55d292cc,
+            0 0 0 8px #55d292;
+        }
+        .nft-img {
+          width: 180px;
+          height: 180px;
+          border-radius: 14px;
+          background-size: cover;
+          background-position: center;
+          box-shadow:
+            0 0 32px 0 #55d29299,
+            0 0 0 4px #55d292;
+          margin-bottom: 16px;
+        }
+        .nft-title {
+          font-family: "Poppins", sans-serif;
+          font-size: 1.15rem;
+          font-weight: 700;
+          color: #55d292;
+          text-align: center;
+          letter-spacing: -0.01em;
+          text-shadow: 0 0 8px #55d29288;
+        }
+        @media (max-width: 800px) {
+          .nft-card {
+            width: 160px;
+          }
+          .nft-img {
+            width: 120px;
+            height: 120px;
+          }
+        }
+      </style>
+
+      <footer>
+        Cacajao (calvus) © 2026 • Feito com muito rubor e zero cabelo • Pump Fun
+        style 🟩⬜
+        <div style="margin-bottom:12px;">
+          <a href="https://www.nfumungui.site/" target="_blank" style="display:inline-block;padding:12px 32px;background:linear-gradient(90deg,#55d292,#ffd700);color:#053016;font-family:'Poppins',sans-serif;font-weight:900;border-radius:32px;text-decoration:none;box-shadow:0 4px 16px #55d29244;letter-spacing:-0.01em;">🌐 Site Oficial: nfumungui.site</a>
+        </div>
+      </footer>
+    <script>
+      let currentSlideIndex = 0;
+      const totalSlides = 4;
+
+      function showSlide(index) {
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        if (index >= totalSlides) currentSlideIndex = 0;
+        if (index < 0) currentSlideIndex = totalSlides - 1;
+
+        slides.forEach((slide) => slide.classList.remove("active"));
+        dots.forEach((dot) => dot.classList.remove("active"));
+
+        slides[currentSlideIndex].classList.add("active");
+        dots[currentSlideIndex].classList.add("active");
+
+        document.getElementById("currentSlide").textContent =
+          currentSlideIndex + 1;
+      }
+
+      function nextSlide() {
+        currentSlideIndex++;
+        if (currentSlideIndex >= totalSlides) currentSlideIndex = 0;
+        showSlide(currentSlideIndex);
+      }
+
+      function prevSlide() {
+        currentSlideIndex--;
+        if (currentSlideIndex < 0) currentSlideIndex = totalSlides - 1;
+        showSlide(currentSlideIndex);
+      }
+
+      function goToSlide(index) {
+        currentSlideIndex = index;
+        showSlide(currentSlideIndex);
+      }
+
+      // Initialize carousel
+      showSlide(0);
+    </script>
+  </body>
+</html>
