@@ -1,0 +1,32 @@
+{
+  "name": "nfumu-ngui",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "prettier": {
+    "semi": false,
+    "printWidth": 100
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1",
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "14.2.15",
+    "@types/node": "20.16.10",
+    "@types/react": "18.3.11",
+    "@typescript-eslint/eslint-plugin": "7.18.0",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.15",
+    "eslint-config-prettier": "9.1.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.6.3"
+  },
+  "private": true
+}
